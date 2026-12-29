@@ -9,7 +9,7 @@ import {
   signOut,
   signUpWithEmail,
   subscribeToAuth
-} from "./auth.js?v=stage5b";
+} from "./auth.js?v=stage6";
 import {
   buildWeeklyProgress,
   calculateStreak,

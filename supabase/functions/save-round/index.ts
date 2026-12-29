@@ -65,14 +65,19 @@ Deno.serve(async (request: Request) => {
     auth: { persistSession: false, autoRefreshToken: false }
   });
   const minuteAgo = new Date(Date.now() - 60_000).toISOString();
-  const { count, error: countError } = await adminClient
+  const { count, error: countError } = await userClient
     .from("rounds")
     .select("id", { count: "exact", head: true })
     .eq("user_id", userData.user.id)
     .gte("completed_at", minuteAgo);
 
   if (countError) {
-    console.error("Could not check score submission limit:", countError.message);
+    console.error("Could not check score submission limit:", JSON.stringify({
+      code: countError.code,
+      message: countError.message,
+      details: countError.details,
+      hint: countError.hint
+    }));
     return jsonResponse({ error: "Could not check the score submission limit." }, 500);
   }
   if ((count ?? 0) >= 10) {

@@ -1,4 +1,4 @@
-import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js?v=stage5b";
+import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./supabase-config.js?v=stage6";
 
 let clientPromise = null;
 
@@ -64,7 +64,20 @@ export async function subscribeToAuth(callback) {
 
 export async function saveRound(summary) {
   const client = await getClient();
-  return client.functions.invoke("save-round", { body: summary });
+  const result = await client.functions.invoke("save-round", { body: summary });
+  if (!result.error || !(result.error.context instanceof Response)) {
+    return result;
+  }
+
+  try {
+    const body = await result.error.context.clone().json();
+    if (typeof body.error === "string") {
+      return { ...result, error: new Error(body.error) };
+    }
+  } catch (error) {
+    console.warn("Could not read the score-save error response:", error);
+  }
+  return result;
 }
 
 export async function fetchRounds() {
