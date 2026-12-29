@@ -1,2 +1,2 @@
 [functions.save-round]
-verify_jwt = true
+verify_jwt = false

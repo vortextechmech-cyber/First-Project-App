@@ -62,12 +62,12 @@ Open `http://127.0.0.1:8000`. Guests can play but their scores are not saved.
    supabase functions deploy save-round
    ```
 
-   The project's function runtime supplies its standard Supabase environment variables. Check **Edge Functions → Secrets** for the service-role environment value if deployment reports score saving is not configured. Set secrets in Supabase only; never paste them into chat or commit them. Keep JWT verification enabled; the function also validates the user's token itself.
+   The project's function runtime supplies its standard Supabase environment variables. Check **Edge Functions → Secrets** for the service-role environment value if deployment reports score saving is not configured. Set secrets in Supabase only; never paste them into chat or commit them. The gateway's legacy JWT check is disabled for this function because it verifies the bearer token directly with `auth.getUser(token)` before accepting a score; do not remove that application-level check.
 6. In **Edge Functions → save-round → Logs**, check invocation errors. Test with a signed-in account; the result screen should report that the score was saved and the personal progress panel should update. A guest request should be rejected.
 
 ## GitHub Pages deployment
 
-Push the project to the `main` branch of the intended GitHub repository. In **Settings → Pages**, select **GitHub Actions** as the build/deploy source if it is not already selected. The workflow runs `npm test` before deploying the contents of `frontend/`. The public site URL is shown in **Settings → Pages** and in the successful Actions deployment.
+Push the project to the `main` branch of the intended GitHub repository. The workflow attempts to enable GitHub Pages if needed, runs `npm test`, and deploys the contents of `frontend/`. If the repository's token cannot enable Pages automatically, select **GitHub Actions** as the build/deploy source in **Settings → Pages** and rerun the workflow. The public site URL is shown in **Settings → Pages** and in the successful Actions deployment.
 
 Add that URL to Supabase's allowed authentication redirect URLs before testing signup on the deployed site. The publishable key is public by design; row-level security and server-side token verification protect the data paths.
 
