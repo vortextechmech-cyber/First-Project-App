@@ -67,9 +67,9 @@ Open `http://127.0.0.1:8000`. Guests can play but their scores are not saved.
 
 ## GitHub Pages deployment
 
-Push the project to the `main` branch of the intended GitHub repository. The workflow runs `npm test`; it only attempts Pages deployment for a public repository. On GitHub Free, this repository must be public for Pages, which exposes the source and commit history. The target repository is currently private, so Actions warns and skips publishing. Do not change visibility unless you want the source public; alternatively use a host that supports private repositories on its free plan. If Pages is available, the workflow can enable it and deploy `frontend/`; select **GitHub Actions** as the build/deploy source in **Settings → Pages** if needed.
+Push the project to the `main` branch of the intended GitHub repository. The workflow runs `npm test`; it only attempts Pages deployment for a public repository. On GitHub Free, the repository must be public for Pages, which exposes the source and commit history. This repository is public and the site is deployed at [QuickQuotient](https://vortextechmech-cyber.github.io/First-Project-App/). The workflow publishes `frontend/`; **Settings → Pages** should use **GitHub Actions** as the build/deploy source.
 
-Add that URL to Supabase's allowed authentication redirect URLs before testing signup on the deployed site. The publishable key is public by design; row-level security and server-side token verification protect the data paths.
+The deployed URL is configured as Supabase's site URL and allowed authentication redirect. The local development URL (`http://127.0.0.1:8000/**`) is also allowed. The publishable key is public by design; row-level security and server-side token verification protect the data paths.
 
 ## Monitoring and costs
 
