@@ -67,7 +67,7 @@ Open `http://127.0.0.1:8000`. Guests can play but their scores are not saved.
 
 ## GitHub Pages deployment
 
-Push the project to the `main` branch of the intended GitHub repository. The workflow attempts to enable GitHub Pages if needed, runs `npm test`, and deploys the contents of `frontend/`. If the repository's token cannot enable Pages automatically, select **GitHub Actions** as the build/deploy source in **Settings → Pages** and rerun the workflow. The public site URL is shown in **Settings → Pages** and in the successful Actions deployment.
+Push the project to the `main` branch of the intended GitHub repository. The workflow runs `npm test`; it only attempts Pages deployment for a public repository. On GitHub Free, this repository must be public for Pages, which exposes the source and commit history. The target repository is currently private, so Actions warns and skips publishing. Do not change visibility unless you want the source public; alternatively use a host that supports private repositories on its free plan. If Pages is available, the workflow can enable it and deploy `frontend/`; select **GitHub Actions** as the build/deploy source in **Settings → Pages** if needed.
 
 Add that URL to Supabase's allowed authentication redirect URLs before testing signup on the deployed site. The publishable key is public by design; row-level security and server-side token verification protect the data paths.
 

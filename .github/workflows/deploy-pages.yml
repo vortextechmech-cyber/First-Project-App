@@ -32,16 +32,23 @@ jobs:
       - name: Run tests
         run: npm test
 
+      - name: Explain Pages visibility requirement
+        if: github.event.repository.private == true
+        run: echo "::warning::GitHub Pages on the Free plan is unavailable for this private repository. Tests passed; publishing was skipped."
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        if: github.event.repository.private == false
         with:
           enablement: true
 
       - name: Upload static website
         uses: actions/upload-pages-artifact@v3
+        if: github.event.repository.private == false
         with:
           path: frontend
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        if: github.event.repository.private == false
