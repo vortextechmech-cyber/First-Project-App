@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <title>QuickQuotient — a little sharper, every day</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./js/app.js?v=stage5b"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="QuickQuotient home">
+          <span class="brand-mark" aria-hidden="true">q</span>
+          <span>quick<span class="brand-light">quotient</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> Your daily brain break</div>
+        <button id="profile-button" class="profile-button" type="button" aria-label="Open sign in">
+          <span id="profile-avatar" class="profile-avatar">G</span>
+          <span id="profile-name">Guest</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div>
+            <p class="eyebrow">SMALL STEPS. SHARPER MIND.</p>
+            <h1>A little sharper,<br><span>every day.</span></h1>
+            <p class="intro-copy">A quick mental workout, made to fit your day.<br class="desktop-break"> Pick a drill and see how you go.</p>
+          </div>
+          <div class="daily-card" aria-label="Practice tip">
+            <div class="daily-icon" aria-hidden="true">✳</div>
+            <div>
+              <p class="daily-label">A NOTE TO YOURSELF</p>
+              <p class="daily-quote">Progress beats<br>perfect.</p>
+            </div>
+            <span class="daily-spark" aria-hidden="true">✳</span>
+          </div>
+        </section>
+
+        <section class="practice-layout" aria-label="Mental math practice">
+          <div class="setup-card">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">MAKE IT YOURS</p>
+                <h2>Choose your drill</h2>
+              </div>
+              <span class="step-badge">01 <span>/ 02</span></span>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Pick a mode</legend>
+              <div class="mode-grid">
+                <button class="mode-option selected" type="button" data-mode="mixed" aria-pressed="true"><span class="mode-symbol">✳</span><span>Mixed</span></button>
+                <button class="mode-option" type="button" data-mode="addition" aria-pressed="false"><span class="mode-symbol">+</span><span>Addition</span></button>
+                <button class="mode-option" type="button" data-mode="subtraction" aria-pressed="false"><span class="mode-symbol">−</span><span>Subtraction</span></button>
+                <button class="mode-option" type="button" data-mode="multiplication" aria-pressed="false"><span class="mode-symbol">×</span><span>Multiply</span></button>
+                <button class="mode-option" type="button" data-mode="division" aria-pressed="false"><span class="mode-symbol">÷</span><span>Division</span></button>
+              </div>
+            </fieldset>
+
+            <div class="settings-row">
+              <fieldset class="choice-group">
+                <legend>Difficulty</legend>
+                <div class="segmented-control" role="group" aria-label="Difficulty">
+                  <button type="button" class="difficulty-option selected" data-difficulty="easy" aria-pressed="true">Easy</button>
+                  <button type="button" class="difficulty-option" data-difficulty="medium" aria-pressed="false">Medium</button>
+                  <button type="button" class="difficulty-option" data-difficulty="hard" aria-pressed="false">Hard</button>
+                </div>
+              </fieldset>
+              <fieldset class="choice-group duration-group">
+                <legend>Round length</legend>
+                <div class="segmented-control" role="group" aria-label="Round length">
+                  <button type="button" class="duration-option" data-duration="30" aria-pressed="false">30 sec</button>
+                  <button type="button" class="duration-option selected" data-duration="60" aria-pressed="true">60 sec</button>
+                  <button type="button" class="duration-option" data-duration="90" aria-pressed="false">90 sec</button>
+                </div>
+              </fieldset>
+            </div>
+
+            <button id="start-button" class="start-button" type="button">
+              <span>Start a round</span><span aria-hidden="true">→</span>
+            </button>
+            <p class="guest-note"><span aria-hidden="true">◌</span> Guest play is not saved yet.</p>
+          </div>
+
+          <section class="game-card" aria-label="Drill area" aria-live="polite">
+            <div class="game-topline">
+              <span id="round-label" class="round-label">READY WHEN YOU ARE</span>
+              <span class="timer"><span class="timer-icon" aria-hidden="true">◷</span><span id="timer-value">01:00</span></span>
+            </div>
+
+            <div id="ready-state" class="ready-state">
+              <div class="number-art" aria-hidden="true">
+                <span class="art-circle">+</span><span class="art-square">7</span><span class="art-diamond">×</span>
+              </div>
+              <h2>Your next<br>good minute.</h2>
+              <p>One question at a time.<br>Just do your best.</p>
+              <div class="ready-decoration" aria-hidden="true">✳</div>
+            </div>
+
+            <div id="active-state" class="active-state" hidden>
+              <div class="question-count">QUESTION <span id="question-number">1</span></div>
+              <div id="question" class="question" aria-label="Math question">12 + 8</div>
+              <form id="answer-form" autocomplete="off">
+                <label class="answer-label" for="answer-input">Your answer</label>
+                <div class="answer-entry">
+                  <input id="answer-input" inputmode="numeric" pattern="-?[0-9]*" aria-describedby="feedback" placeholder="Type here" required>
+                  <button class="submit-button" type="submit" aria-label="Check answer">↵</button>
+                </div>
+                <p id="feedback" class="feedback" role="status" aria-live="polite">Type an answer and press Enter</p>
+              </form>
+              <div class="number-pad" aria-label="On-screen number pad">
+                <button type="button" data-key="1">1</button><button type="button" data-key="2">2</button><button type="button" data-key="3">3</button>
+                <button type="button" data-key="4">4</button><button type="button" data-key="5">5</button><button type="button" data-key="6">6</button>
+                <button type="button" data-key="7">7</button><button type="button" data-key="8">8</button><button type="button" data-key="9">9</button>
+                <button type="button" data-key="minus" aria-label="Minus sign">−</button><button type="button" data-key="0">0</button><button type="button" data-key="backspace" aria-label="Delete last digit">⌫</button>
+              </div>
+              <button id="end-button" class="end-button" type="button">End round early</button>
+            </div>
+
+            <div id="summary-state" class="summary-state" hidden>
+              <div class="summary-mark" aria-hidden="true">✓</div>
+              <p class="eyebrow">ROUND COMPLETE</p>
+              <h2>Nice work.</h2>
+              <p id="summary-caption" class="summary-caption">You showed up. That counts.</p>
+              <div class="summary-stats">
+                <div><strong id="summary-score">0</strong><span>points</span></div>
+                <div><strong id="summary-accuracy">0%</strong><span>accuracy</span></div>
+                <div><strong id="summary-speed">0.0s</strong><span>avg. answer</span></div>
+              </div>
+              <p id="summary-save-status" class="summary-save-status" role="status" aria-live="polite"></p>
+              <button id="summary-sign-in" class="change-drill-button" type="button" hidden>Sign in to save future scores</button>
+              <button id="play-again-button" class="start-button" type="button"><span>Play again</span><span aria-hidden="true">→</span></button>
+              <button id="change-drill-button" class="change-drill-button" type="button">Change drill</button>
+            </div>
+          </section>
+        </section>
+
+        <section id="progress-panel" class="progress-panel" aria-labelledby="progress-title" hidden>
+          <div class="progress-heading">
+            <div>
+              <p class="eyebrow">YOUR PRACTICE</p>
+              <h2 id="progress-title">Progress, at a glance</h2>
+            </div>
+            <button id="refresh-progress" class="refresh-button" type="button">Refresh</button>
+          </div>
+          <p id="progress-status" class="progress-status" role="status" aria-live="polite"></p>
+          <div class="progress-metrics">
+            <div class="progress-metric"><strong id="streak-value">0</strong><span>day streak</span></div>
+            <div class="progress-metric"><strong id="progress-rounds">0</strong><span>rounds played</span></div>
+            <div class="progress-metric"><strong id="progress-score">0</strong><span>total points</span></div>
+            <div class="progress-metric"><strong id="progress-accuracy">0%</strong><span>overall accuracy</span></div>
+          </div>
+          <div class="weekly-chart">
+            <h3>Last seven days</h3>
+            <div id="weekly-bars" class="weekly-bars" role="img" aria-label="Practice rounds in the last seven days"></div>
+          </div>
+        </section>
+
+        <section class="leaderboard-panel" aria-labelledby="leaderboard-title">
+          <div class="progress-heading">
+            <div>
+              <p class="eyebrow">A LITTLE FRIENDLY COMPETITION</p>
+              <h2 id="leaderboard-title">Top players</h2>
+            </div>
+            <button id="refresh-leaderboard" class="refresh-button" type="button">Refresh</button>
+          </div>
+          <div class="leaderboard-controls">
+            <label>
+              <span>Mode</span>
+              <select id="leaderboard-mode">
+                <option value="mixed">Mixed</option>
+                <option value="addition">Addition</option>
+                <option value="subtraction">Subtraction</option>
+                <option value="multiplication">Multiplication</option>
+                <option value="division">Division</option>
+              </select>
+            </label>
+            <label>
+              <span>Difficulty</span>
+              <select id="leaderboard-difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </label>
+          </div>
+          <p id="leaderboard-status" class="progress-status" role="status" aria-live="polite">Loading leaderboard…</p>
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th><th scope="col">Avg. time</th></tr>
+              </thead>
+              <tbody id="leaderboard-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>Made for curious minds.</span>
+          <span>Take it at your own pace <span aria-hidden="true">✳</span></span>
+        </footer>
+      </main>
+    </div>
+
+    <dialog id="auth-dialog" class="auth-dialog" aria-labelledby="auth-title">
+      <button id="auth-close" class="auth-close" type="button" aria-label="Close">×</button>
+      <div class="auth-tabs" role="tablist" aria-label="Authentication">
+        <button id="sign-in-tab" class="auth-tab selected" type="button" role="tab" aria-selected="true">Sign in</button>
+        <button id="sign-up-tab" class="auth-tab" type="button" role="tab" aria-selected="false">Create account</button>
+      </div>
+      <h2 id="auth-title">Welcome back</h2>
+      <p id="auth-subtitle" class="auth-subtitle">Sign in to keep your QuickQuotient progress.</p>
+      <form id="auth-form" novalidate>
+        <label id="display-name-field" hidden>
+          <span>Display name</span>
+          <input id="display-name-input" type="text" maxlength="30" autocomplete="nickname" placeholder="How others will see you">
+        </label>
+        <label>
+          <span>Email</span>
+          <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <input id="auth-password" type="password" minlength="6" autocomplete="current-password" placeholder="At least 6 characters" required>
+        </label>
+        <p id="auth-feedback" class="auth-feedback" role="status" aria-live="polite"></p>
+        <button id="auth-submit" class="auth-submit" type="submit">Sign in</button>
+      </form>
+    </dialog>
+  </body>
+</html>

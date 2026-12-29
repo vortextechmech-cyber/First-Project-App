@@ -1,0 +1,9 @@
+{
+  "name": "quickquotient",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes http-server frontend -p 8000",
+    "test": "node --test frontend/tests/*.test.js"
+  }
+}
