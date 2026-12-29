@@ -53,7 +53,7 @@ Open `http://127.0.0.1:8000`. Guests can play but their scores are not saved.
 1. Create a Supabase project on the Free plan. Supabase may pause inactive free projects; its current limits and terms can change.
 2. In **Project Settings → API Keys**, copy the project's **publishable** key and Project URL into `frontend/js/supabase-config.js`. A publishable key is intended for browser use; never put a secret/service-role key in this file.
 3. In the Supabase SQL Editor, run `supabase/schema.sql`, then `supabase/secure-score-submissions.sql`, then `supabase/leaderboard.sql`. The last script adds a narrowly-scoped public RPC that exposes only leaderboard names and score summaries. Confirm the RPC executes and returns no rows (or sample rows) without an SQL error.
-4. Configure **Authentication → URL Configuration** with the local URL and your eventual GitHub Pages URL as allowed redirect URLs. If email confirmation is on, users must confirm their email before signing in.
+4. Configure **Authentication → URL Configuration** with the local URL and your GitHub Pages URL as allowed redirect URLs. For this student demo, keep Email auth enabled and turn off **Confirm email** under **Authentication → Sign In / Providers**. Without a configured email sender, confirmation emails may not reliably reach users. This permits immediate signup, but accepts unverified email addresses; for production, configure SMTP and re-enable confirmation.
 5. Deploy `save-round` from the repository root with the Supabase CLI:
 
    ```sh
